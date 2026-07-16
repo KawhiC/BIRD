@@ -1,0 +1,39 @@
+CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 accelerate launch \
+    --config_file accelerate.yaml \
+    --num_processes 8 \
+    --gradient_accumulation_steps 2 \
+    --main_process_port 12950 \
+    opsd_train.py \
+    --model_name_or_path /path/to/your/... \
+    --train_data_path data/train.parquet \
+    --val_data_path data/val.parquet \
+    --learning_rate 1e-6 \
+    --max_grad_norm 0.1 \
+    --per_device_train_batch_size 2 \
+    --gradient_checkpointing \
+    --gradient_accumulation_steps 2 \
+    --output_dir  /path/to/your/... \
+    --run_config qwen34b_bird \
+    --num_train_epochs 1 \
+    --max_completion_length 1024 \
+    --save_steps 25 \
+    --logging_steps 2 \
+    --report_to none \
+    --attn_implementation flash_attention_2 \
+    --torch_dtype bfloat16 \
+    --max_length 10000 \
+    --beta 1 \
+    --use_vllm \
+    --vllm_mode colocate \
+    --vllm_gpu_memory_utilization 0.6 \
+    --vllm_tensor_parallel_size 1 \
+    --use_peft \
+    --lora_r 64 \
+    --lora_alpha 128 \
+    --lora_target_modules q_proj k_proj v_proj o_proj gate_proj up_proj down_proj \
+    --temperature 1.0 \
+    --top_p 1.0 \
+    --top_k 20 \
+    --lmbda 1 \
+    --jsd_token_clip 0.05 \
+    --teacher_update_interval 50
