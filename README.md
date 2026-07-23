@@ -48,7 +48,19 @@ Before launching, edit `eval/run_eval.sh` to set `BASE_MODEL`, and optionally se
 
 ## Citation
 
-Citation information will be added after publication.
+## Citation
+
+If you find this repository useful, please consider cite our paper:
+
+```bibtex
+@article{dong2026better,
+  title   = {Better Starts, Better Ends: Bootstrapped Iterative Self-Reasoning Distillation for Compressed Reasoning},
+  author  = {Dong, Leichao and Zhang, Dongxu and Sun, Yiding and Wang, Qirui and Wang, Yuhan and Chen, Lin and Zhu, Jihua},
+  journal = {arXiv preprint arXiv:2607.15736},
+  year    = {2026}
+}
+```
+
 
 ## License
 
